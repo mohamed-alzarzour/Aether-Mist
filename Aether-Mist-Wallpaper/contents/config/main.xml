@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="themeMode" type="Int"><default>0</default></entry>
+    <entry name="logoMode" type="Int"><default>0</default></entry>
+    <entry name="customLogoPath" type="String"><default></default></entry>
+    <entry name="logoSizePercent" type="Int"><default>100</default></entry>
+    <entry name="showLogoGlow" type="Bool"><default>true</default></entry>
+    <entry name="showClock" type="Bool"><default>true</default></entry>
+    <entry name="clock24Hour" type="Bool"><default>false</default></entry>
+    <entry name="showDate" type="Bool"><default>true</default></entry>
+    <entry name="clockPosition" type="Int"><default>0</default></entry>
+    <entry name="enableAnimations" type="Bool"><default>true</default></entry>
+    <entry name="pauseMode" type="Int"><default>1</default></entry>
+    <entry name="driftSpeed" type="Int"><default>1</default></entry>
+    <entry name="showMotes" type="Bool"><default>true</default></entry>
+    <entry name="moteCount" type="Int"><default>14</default></entry>
+  </group>
+</kcfg>

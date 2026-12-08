@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Category": "",
+    "Dependencies": [],
+    "EnabledByDefault": true,
+    "Id": "Aether-Mist-Aurorae",
+    "License": "MIT",
+    "Name": "Aether Mist",
+    "Version": "1.0"
+  }
+}

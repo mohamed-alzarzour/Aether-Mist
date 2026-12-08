@@ -1,0 +1,31 @@
+[Icon Theme]
+Name=Aether Mist Icons
+Comment=Minimalist frosted twilight icons inheriting YAMIS / Breeze Dark
+Inherits=YAMIS,breeze-dark,breeze,hicolor
+DisplayDepth=32
+FollowsColorScheme=true
+Example=folder
+KDE-Extensions=.svg
+
+Directories=places/16,places/scalable,apps/scalable
+
+[places/16]
+Context=Places
+Size=16
+MinSize=8
+MaxSize=24
+Type=Scalable
+
+[places/scalable]
+Context=Places
+Size=64
+MinSize=25
+MaxSize=512
+Type=Scalable
+
+[apps/scalable]
+Context=Applications
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable

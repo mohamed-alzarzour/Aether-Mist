@@ -1,0 +1,7 @@
+.directory
+__pycache__/
+*.py[cod]
+*.kcache
+*.xcf
+*.bak
+.DS_Store

@@ -1,0 +1,20 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Eng. Mohamed Alzarzour"
+      }
+    ],
+    "Category": "Graphics",
+    "Description": "Serene animated twilight & morning-mist wallpaper with Light/Dark mode, custom logo support, and fullscreen auto-pause",
+    "EnabledByDefault": true,
+    "Id": "Aether-Mist-Wallpaper",
+    "License": "MIT",
+    "Name": "Aether Mist",
+    "Version": "1.0",
+    "Website": "https://www.moha5o.me"
+  },
+  "X-KDE-ParentApp": "org.kde.plasmashell",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

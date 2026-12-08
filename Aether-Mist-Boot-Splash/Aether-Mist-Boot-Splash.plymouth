@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Aether Mist Boot Splash
+Description=Serene twilight Plymouth boot splash & LUKS2 passphrase theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/Aether-Mist-Boot-Splash
+ScriptFile=/usr/share/plymouth/themes/Aether-Mist-Boot-Splash/Aether-Mist-Boot-Splash.script

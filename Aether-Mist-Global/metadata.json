@@ -1,0 +1,23 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Eng. Mohamed Alzarzour"
+      }
+    ],
+    "Category": "Global Themes (Plasma 6)",
+    "Description": "Serene twilight & glacier-teal Plasma 6 desktop suite with Light/Dark wallpaper support",
+    "EnabledByDefault": true,
+    "Id": "Aether-Mist-Global",
+    "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Minimal;Calm;Mist;Dark;Light;",
+    "License": "MIT",
+    "Name": "Aether Mist",
+    "ServiceTypes": [
+      "Plasma/LookAndFeel"
+    ],
+    "Version": "1.0",
+    "Website": "https://www.moha5o.me",
+    "X-Plasma-APIVersion": "2"
+  }
+}

@@ -1,0 +1,180 @@
+Window.SetBackgroundTopColor(0.024, 0.039, 0.071);
+Window.SetBackgroundBottomColor(0.039, 0.063, 0.114);
+
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+cx = sw / 2;
+cy = sh / 2;
+scale = Math.Min(sw / 1920, sh / 1080);
+if (scale < 0.68) scale = 0.68;
+
+bg_raw = Image("bg.png");
+bg_img = bg_raw.Scale(sw, sh);
+bg_sp = Sprite(bg_img);
+bg_sp.SetZ(-10);
+
+emblem_raw = Image("emblem.png");
+ew = Math.Int(emblem_raw.GetWidth() * scale);
+eh = Math.Int(emblem_raw.GetHeight() * scale);
+emblem_img = emblem_raw.Scale(ew, eh);
+
+halo_frames = [];
+for (i = 0; i < 48; i++) {
+    pad = (i < 10) ? "0" + i : "" + i;
+    hr = Image("halo-" + pad + ".png");
+    halo_frames[i] = hr.Scale(Math.Int(hr.GetWidth() * scale), Math.Int(hr.GetHeight() * scale));
+}
+hw = halo_frames[0].GetWidth();
+hh = halo_frames[0].GetHeight();
+
+bar_frames = [];
+for (i = 0; i < 24; i++) {
+    pad = (i < 10) ? "0" + i : "" + i;
+    br = Image("bar-" + pad + ".png");
+    bar_frames[i] = br.Scale(Math.Int(br.GetWidth() * scale), Math.Int(br.GetHeight() * scale));
+}
+bw = bar_frames[0].GetWidth();
+bh = bar_frames[0].GetHeight();
+
+st_boot_r = Image("status-boot.png");
+st_boot = st_boot_r.Scale(Math.Int(st_boot_r.GetWidth() * scale), Math.Int(st_boot_r.GetHeight() * scale));
+st_dec_r = Image("status-decrypt.png");
+st_dec = st_dec_r.Scale(Math.Int(st_dec_r.GetWidth() * scale), Math.Int(st_dec_r.GetHeight() * scale));
+st_shut_r = Image("status-shutdown.png");
+st_shut = st_shut_r.Scale(Math.Int(st_shut_r.GetWidth() * scale), Math.Int(st_shut_r.GetHeight() * scale));
+
+pw_card_r = Image("pw-card.png");
+pw_card = pw_card_r.Scale(Math.Int(pw_card_r.GetWidth() * scale), Math.Int(pw_card_r.GetHeight() * scale));
+pw_w = pw_card.GetWidth();
+pw_h = pw_card.GetHeight();
+
+bullet_r = Image("bullet.png");
+bullet_img = bullet_r.Scale(Math.Int(bullet_r.GetWidth() * scale), Math.Int(bullet_r.GetHeight() * scale));
+cursor_r = Image("cursor.png");
+cursor_img = cursor_r.Scale(Math.Int(cursor_r.GetWidth() * scale), Math.Int(cursor_r.GetHeight() * scale));
+
+core_cy = cy - Math.Int(34 * scale);
+
+halo_sp = Sprite(halo_frames[0]);
+halo_sp.SetX(cx - hw / 2);
+halo_sp.SetY(core_cy - hh / 2);
+halo_sp.SetZ(1);
+
+emblem_sp = Sprite(emblem_img);
+emblem_sp.SetX(cx - ew / 2);
+emblem_sp.SetY(core_cy - eh / 2);
+emblem_sp.SetZ(2);
+
+bar_y = core_cy + Math.Int(168 * scale);
+bar_sp = Sprite(bar_frames[0]);
+bar_sp.SetX(cx - bw / 2);
+bar_sp.SetY(bar_y);
+bar_sp.SetZ(3);
+
+status_sp = Sprite(st_boot);
+status_sp.SetX(cx - st_boot.GetWidth() / 2);
+status_sp.SetY(bar_y + Math.Int(22 * scale));
+status_sp.SetZ(3);
+
+pw_y = core_cy + Math.Int(150 * scale);
+pw_card_sp = Sprite(pw_card);
+pw_card_sp.SetX(cx - pw_w / 2);
+pw_card_sp.SetY(pw_y);
+pw_card_sp.SetZ(10);
+pw_card_sp.SetOpacity(0);
+
+cursor_sp = Sprite(cursor_img);
+cursor_sp.SetZ(12);
+cursor_sp.SetOpacity(0);
+
+bullets_sp = [];
+for (i = 0; i < 24; i++) {
+    bullets_sp[i] = Sprite(bullet_img);
+    bullets_sp[i].SetZ(12);
+    bullets_sp[i].SetOpacity(0);
+}
+
+msg_sp = Sprite();
+msg_sp.SetZ(12);
+
+tick = 0;
+password_mode = 0;
+
+fun refresh_callback() {
+    tick++;
+    halo_sp.SetImage(halo_frames[Math.Int(tick / 2) % 48]);
+    bar_sp.SetImage(bar_frames[Math.Int(tick / 2) % 24]);
+
+    if (password_mode == 1) {
+        blink = Math.Int(tick / 18) % 2;
+        cursor_sp.SetOpacity(blink == 0 ? 0.9 : 0.25);
+    }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun hide_password() {
+    password_mode = 0;
+    pw_card_sp.SetOpacity(0);
+    cursor_sp.SetOpacity(0);
+    for (i = 0; i < 24; i++) bullets_sp[i].SetOpacity(0);
+    bar_sp.SetOpacity(1);
+    status_sp.SetOpacity(1);
+}
+
+fun password_callback(prompt, bullets) {
+    password_mode = 1;
+    bar_sp.SetOpacity(0);
+    status_sp.SetImage(st_dec);
+    status_sp.SetX(cx - st_dec.GetWidth() / 2);
+    status_sp.SetY(pw_y + pw_h + Math.Int(12 * scale));
+    status_sp.SetOpacity(0.9);
+    pw_card_sp.SetOpacity(1);
+
+    shown = bullets;
+    if (shown > 24) shown = 24;
+    step = Math.Int(14 * scale);
+    start_x = cx - pw_w / 2 + Math.Int(52 * scale);
+    by = pw_y + Math.Int(90 * scale) - bullet_img.GetHeight() / 2;
+
+    for (i = 0; i < 24; i++) {
+        if (i < shown) {
+            bullets_sp[i].SetX(start_x + i * step);
+            bullets_sp[i].SetY(by);
+            bullets_sp[i].SetOpacity(1);
+        } else {
+            bullets_sp[i].SetOpacity(0);
+        }
+    }
+
+    cursor_sp.SetX(start_x + shown * step + Math.Int(2 * scale));
+    cursor_sp.SetY(pw_y + Math.Int(90 * scale) - cursor_img.GetHeight() / 2);
+    cursor_sp.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(password_callback);
+
+fun display_normal_callback() {
+    hide_password();
+    mode = Plymouth.GetMode();
+    if (mode == "shutdown" || mode == "reboot") {
+        status_sp.SetImage(st_shut);
+        status_sp.SetX(cx - st_shut.GetWidth() / 2);
+    } else {
+        status_sp.SetImage(st_boot);
+        status_sp.SetX(cx - st_boot.GetWidth() / 2);
+    }
+    status_sp.SetY(bar_y + Math.Int(22 * scale));
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+fun message_callback(text) {
+    if (text == "") {
+        msg_sp.SetOpacity(0);
+    } else {
+        m_img = Image.Text(text, 0.75, 0.86, 0.94);
+        msg_sp.SetImage(m_img);
+        msg_sp.SetX(cx - m_img.GetWidth() / 2);
+        msg_sp.SetY(sh - Math.Int(44 * scale));
+        msg_sp.SetOpacity(0.85);
+    }
+}
+Plymouth.SetMessageFunction(message_callback);

@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Category": "",
+    "Description": "Aether Mist serene twilight glass desktop style",
+    "EnabledByDefault": true,
+    "Id": "Aether-Mist",
+    "License": "MIT",
+    "Name": "Aether Mist",
+    "Version": "1.0"
+  },
+  "X-Plasma-API": "5.0"
+}
